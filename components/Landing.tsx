@@ -14,7 +14,9 @@ export default function Landing({ onStart }: LandingProps) {
   const [audioElement, setAudioElement] = useState<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    const audio = new Audio('https://assets.mixkit.co/active_storage/sfx/2754/2754-preview.mp3');
+    // Serve the mp3 via a lightweight server route so we don't need to import
+    // it into the client bundle (avoids bundler/module-type issues).
+    const audio = new Audio('/api/song');
     audio.loop = true;
     audio.volume = 0.3;
     setAudioElement(audio);
